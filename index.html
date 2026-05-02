@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>門司農園直売所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#" class="header__logo">
+        <span class="header__logo-main">門司農園</span>
+        <span class="header__logo-sub">直売所</span>
+      </a>
+      <button class="header__hamburger" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="header__nav" id="globalNav">
+        <ul class="header__nav-list">
+          <li><a href="#products" class="header__nav-link">商品紹介</a></li>
+          <li><a href="#events" class="header__nav-link">旬の情報</a></li>
+          <li><a href="#recipes" class="header__nav-link">レシピ</a></li>
+          <li><a href="#access" class="header__nav-link">営業情報・アクセス</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== ヒーローセクション ===== -->
+    <section class="hero" id="hero">
+      <div class="hero__slider" id="heroSlider">
+        <div class="hero__slide hero__slide--1 is-active">
+          <div class="hero__slide-bg"></div>
+        </div>
+        <div class="hero__slide hero__slide--2">
+          <div class="hero__slide-bg"></div>
+        </div>
+        <div class="hero__slide hero__slide--3">
+          <div class="hero__slide-bg"></div>
+        </div>
+      </div>
+      <div class="hero__content">
+        <p class="hero__label">旬のおいしさ、そのままお届け</p>
+        <h1 class="hero__title">大地の恵みを、<br>あなたの食卓へ。</h1>
+        <p class="hero__desc">地元農家が丹精込めて育てた新鮮野菜・果物を<br class="pc-only">毎日直送でお届けしています。</p>
+        <a href="#products" class="hero__cta btn btn--primary">旬の野菜をチェック</a>
+      </div>
+      <div class="hero__dots" id="heroDots">
+        <button class="hero__dot is-active" aria-label="スライド1"></button>
+        <button class="hero__dot" aria-label="スライド2"></button>
+        <button class="hero__dot" aria-label="スライド3"></button>
+      </div>
+    </section>
+
+    <!-- ===== お知らせバナー ===== -->
+    <div class="notice-bar">
+      <div class="notice-bar__inner">
+        <span class="notice-bar__tag">新着</span>
+        <p class="notice-bar__text">今週のおすすめ：旬のアスパラガスが入荷しました！数量限定です。</p>
+      </div>
+    </div>
+
+    <!-- ===== 商品・農産物紹介セクション ===== -->
+    <section class="section products" id="products">
+      <div class="section__inner">
+        <div class="section__header">
+          <span class="section__label">PRODUCTS</span>
+          <h2 class="section__title">商品・農産物紹介</h2>
+          <p class="section__desc">季節ごとに旬の農産物を取り揃えています。<br>採れたての新鮮さをそのままお届けします。</p>
+        </div>
+        <div class="products__grid">
+          <article class="product-card">
+            <div class="product-card__img">
+              <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400&h=300&fit=crop" alt="旬のトマト" loading="lazy">
+              <span class="product-card__badge">旬</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">完熟トマト</h3>
+              <p class="product-card__desc">太陽をいっぱい浴びて育った甘みたっぷりのトマト。サラダやジュースにも最適です。</p>
+              <p class="product-card__price">¥ 300〜 / 袋</p>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-card__img">
+              <img src="https://images.unsplash.com/photo-1438118907704-7718ee9a191a?w=400&h=300&fit=crop" alt="新鮮きゅうり" loading="lazy">
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">朝採りきゅうり</h3>
+              <p class="product-card__desc">早朝収穫したシャキシャキの食感が自慢。漬物やサラダに。</p>
+              <p class="product-card__price">¥ 200〜 / 袋</p>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-card__img">
+              <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&h=300&fit=crop" alt="季節の果物" loading="lazy">
+              <span class="product-card__badge product-card__badge--new">新入荷</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">季節の果物詰め合わせ</h3>
+              <p class="product-card__desc">その時期の旬の果物を詰め合わせたお得なセット。ギフトにも人気です。</p>
+              <p class="product-card__price">¥ 1,200〜 / セット</p>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-card__img">
+              <img src="https://images.unsplash.com/photo-1574226516831-e1dff420e562?w=400&h=300&fit=crop" alt="葉物野菜" loading="lazy">
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">朝どれ葉物セット</h3>
+              <p class="product-card__desc">レタス・ほうれん草・小松菜など、その日の朝に収穫した葉物を盛り合わせ。</p>
+              <p class="product-card__price">¥ 500〜 / セット</p>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-card__img">
+              <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&h=300&fit=crop" alt="ナス" loading="lazy">
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">みずみずしいナス</h3>
+              <p class="product-card__desc">肉厚で柔らかい食感のナス。焼きナス・麻婆ナスなど料理の幅も広い一品。</p>
+              <p class="product-card__price">¥ 250〜 / 袋</p>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-card__img">
+              <img src="https://images.unsplash.com/photo-1566842600175-97dca489844f?w=400&h=300&fit=crop" alt="米" loading="lazy">
+              <span class="product-card__badge">人気</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">農家直送！新米</h3>
+              <p class="product-card__desc">農薬を最小限に抑えた安心・安全なお米。5kg・10kgからお選びいただけます。</p>
+              <p class="product-card__price">¥ 2,500〜 / 5kg</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 旬のイベント情報セクション ===== -->
+    <section class="section events" id="events">
+      <div class="section__inner">
+        <div class="section__header">
+          <span class="section__label">EVENTS &amp; NEWS</span>
+          <h2 class="section__title">旬の情報・イベント</h2>
+          <p class="section__desc">農園の最新情報や体験イベントをお届けします。</p>
+        </div>
+        <div class="events__list">
+          <article class="event-card">
+            <div class="event-card__date">
+              <span class="event-card__month">5月</span>
+              <span class="event-card__day">17</span>
+            </div>
+            <div class="event-card__body">
+              <span class="event-card__tag">イベント</span>
+              <h3 class="event-card__title">じゃがいも収穫体験 開催！</h3>
+              <p class="event-card__desc">お子様連れ大歓迎！土の中からじゃがいもを掘り起こす体験ができます。収穫したじゃがいもはお持ち帰りいただけます。</p>
+              <p class="event-card__meta">2026年5月17日（日）10:00〜12:00 ／ 要事前予約</p>
+            </div>
+          </article>
+          <article class="event-card">
+            <div class="event-card__date">
+              <span class="event-card__month">5月</span>
+              <span class="event-card__day">10</span>
+            </div>
+            <div class="event-card__body">
+              <span class="event-card__tag event-card__tag--info">旬の情報</span>
+              <h3 class="event-card__title">アスパラガス・旬の入荷開始！</h3>
+              <p class="event-card__desc">今年も自慢のアスパラガスが入荷しました。甘みが強く、シンプルにバター炒めにするのがおすすめです。数量限定ですのでお早めに！</p>
+              <p class="event-card__meta">2026年5月10日 掲載</p>
+            </div>
+          </article>
+          <article class="event-card">
+            <div class="event-card__date">
+              <span class="event-card__month">4月</span>
+              <span class="event-card__day">29</span>
+            </div>
+            <div class="event-card__body">
+              <span class="event-card__tag">イベント</span>
+              <h3 class="event-card__title">ゴールデンウィーク 特別野菜市 開催</h3>
+              <p class="event-card__desc">GW期間中、通常よりお得な価格でお野菜をご提供します。農家スタッフによる料理レシピ相談コーナーも設置予定です。</p>
+              <p class="event-card__meta">2026年4月29日〜5月6日 ／ 通常営業時間内</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== レシピセクション ===== -->
+    <section class="section recipes" id="recipes">
+      <div class="section__inner">
+        <div class="section__header">
+          <span class="section__label">RECIPES</span>
+          <h2 class="section__title">野菜を使ったレシピ</h2>
+          <p class="section__desc">門司農園の新鮮野菜を使った、かんたんで美味しいレシピをご紹介します。</p>
+        </div>
+        <div class="recipes__grid">
+          <article class="recipe-card">
+            <div class="recipe-card__img">
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=280&fit=crop" alt="トマトのカプレーゼ" loading="lazy">
+              <span class="recipe-card__time">⏱ 10分</span>
+            </div>
+            <div class="recipe-card__body">
+              <span class="recipe-card__veg">🍅 トマト</span>
+              <h3 class="recipe-card__title">完熟トマトのカプレーゼ</h3>
+              <p class="recipe-card__desc">甘みたっぷりのトマトとモッツァレラチーズを交互に並べ、オリーブオイルと塩で仕上げるシンプルな一品。</p>
+              <ol class="recipe-card__steps">
+                <li>トマトとモッツァレラを5mm幅にスライスする</li>
+                <li>交互に重ねて皿に盛り付ける</li>
+                <li>オリーブオイル・塩・黒こしょう・バジルをかける</li>
+              </ol>
+            </div>
+          </article>
+          <article class="recipe-card">
+            <div class="recipe-card__img">
+              <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=280&fit=crop" alt="きゅうりの浅漬け" loading="lazy">
+              <span class="recipe-card__time">⏱ 15分</span>
+            </div>
+            <div class="recipe-card__body">
+              <span class="recipe-card__veg">🥒 きゅうり</span>
+              <h3 class="recipe-card__title">朝採りきゅうりの浅漬け</h3>
+              <p class="recipe-card__desc">シャキシャキのきゅうりを塩と昆布だけで漬けるお手軽レシピ。ご飯のお供にぴったりです。</p>
+              <ol class="recipe-card__steps">
+                <li>きゅうりを乱切りにし、塩もみして5分おく</li>
+                <li>水気を絞り、昆布・ごま油・鷹の爪を加える</li>
+                <li>冷蔵庫で10分以上冷やして完成</li>
+              </ol>
+            </div>
+          </article>
+          <article class="recipe-card">
+            <div class="recipe-card__img">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=280&fit=crop" alt="彩り野菜のソテー" loading="lazy">
+              <span class="recipe-card__time">⏱ 20分</span>
+            </div>
+            <div class="recipe-card__body">
+              <span class="recipe-card__veg">🥦 旬の野菜</span>
+              <h3 class="recipe-card__title">旬野菜のバターソテー</h3>
+              <p class="recipe-card__desc">その時期の旬野菜を何でも使えるシンプルなソテー。バターとにんにくの香りが食欲をそそります。</p>
+              <ol class="recipe-card__steps">
+                <li>野菜を食べやすい大きさに切る</li>
+                <li>フライパンにバターとにんにくを熱し、野菜を炒める</li>
+                <li>塩・こしょうで味を整え、仕上げに醤油を少量たらす</li>
+              </ol>
+            </div>
+          </article>
+          <article class="recipe-card">
+            <div class="recipe-card__img">
+              <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=280&fit=crop" alt="ナスの味噌炒め" loading="lazy">
+              <span class="recipe-card__time">⏱ 15分</span>
+            </div>
+            <div class="recipe-card__body">
+              <span class="recipe-card__veg">🍆 ナス</span>
+              <h3 class="recipe-card__title">ナスと豚肉の味噌炒め</h3>
+              <p class="recipe-card__desc">肉厚ナスと豚肉を甘辛の味噌だれで炒めたご飯に合う定番おかず。</p>
+              <ol class="recipe-card__steps">
+                <li>ナスを乱切りにし、水にさらしてアク抜きする</li>
+                <li>豚肉を炒め、ナスを加えてしんなりするまで炒める</li>
+                <li>味噌・みりん・砂糖を合わせたたれを加えて絡める</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 営業情報・アクセスセクション ===== -->
+    <section class="section access" id="access">
+      <div class="section__inner">
+        <div class="section__header">
+          <span class="section__label">ACCESS</span>
+          <h2 class="section__title">営業情報・アクセス</h2>
+        </div>
+        <div class="access__layout">
+          <div class="access__info">
+            <div class="access__block">
+              <h3 class="access__subtitle">営業時間</h3>
+              <table class="access__table">
+                <tbody>
+                  <tr>
+                    <th>平日</th>
+                    <td>9:00 〜 18:00</td>
+                  </tr>
+                  <tr>
+                    <th>土日・祝日</th>
+                    <td>9:00 〜 18:00</td>
+                  </tr>
+                  <tr>
+                    <th>定休日</th>
+                    <td>毎週月曜日・年末年始</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="access__block">
+              <h3 class="access__subtitle">所在地・アクセス</h3>
+              <address class="access__address">
+                <p>〒801-0841</p>
+                <p>福岡県北九州市門司区黄金町14-26</p>
+              </address>
+              <ul class="access__route">
+                <li><strong>お車の場合：</strong>〇〇IC より車で約10分</li>
+                <li><strong>電車の場合：</strong>〇〇駅より徒歩15分、またはバスで5分</li>
+                <li><strong>駐車場：</strong>無料駐車場あり（50台）</li>
+              </ul>
+            </div>
+          </div>
+          <div class="access__map">
+            <iframe
+              src="https://maps.google.com/maps?q=33.9091635,130.9408201&z=17&output=embed"
+              width="100%"
+              height="320"
+              style="border:0; border-radius: 12px;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="門司農園直売所 地図">
+            </iframe>
+            <div class="access__aerial">
+              <p class="access__aerial-label">施設案内図</p>
+              <img src="image-1777708065970.png" alt="門司農園直売所 施設案内図" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== フッター ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__logo">
+        <span class="footer__logo-main">門司農園直売所</span>
+      </div>
+      <nav class="footer__nav">
+        <ul>
+          <li><a href="#products">商品紹介</a></li>
+          <li><a href="#events">旬の情報</a></li>
+          <li><a href="#recipes">レシピ</a></li>
+          <li><a href="#access">営業情報・アクセス</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">&copy; 2026 門司農園直売所. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== チャットボット ===== -->
+  <div class="chatbot" id="chatbot">
+    <button class="chatbot__toggle" id="chatbotToggle" aria-label="チャットボットを開く">
+      <svg class="chatbot__icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 12H6l-2 2V4h16v10z"/>
+      </svg>
+      <svg class="chatbot__icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+      </svg>
+    </button>
+    <div class="chatbot__window" id="chatbotWindow" aria-hidden="true">
+      <div class="chatbot__header">
+        <span class="chatbot__header-icon">🌱</span>
+        <div>
+          <p class="chatbot__header-title">門司農園 サポート</p>
+          <p class="chatbot__header-status">よくある質問にお答えします</p>
+        </div>
+      </div>
+      <div class="chatbot__messages" id="chatbotMessages">
+        <div class="chatbot__message chatbot__message--bot">
+          <p>こんにちは！門司農園直売所のサポートチャットです。<br>お気軽にご質問ください😊</p>
+        </div>
+        <div class="chatbot__quick-replies" id="quickReplies">
+          <button class="chatbot__quick-btn" data-query="営業時間">営業時間を知りたい</button>
+          <button class="chatbot__quick-btn" data-query="定休日">定休日は？</button>
+          <button class="chatbot__quick-btn" data-query="アクセス">アクセス・場所</button>
+          <button class="chatbot__quick-btn" data-query="駐車場">駐車場について</button>
+        </div>
+      </div>
+      <div class="chatbot__input-area">
+        <input type="text" class="chatbot__input" id="chatbotInput" placeholder="メッセージを入力...">
+        <button class="chatbot__send" id="chatbotSend" aria-label="送信">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
