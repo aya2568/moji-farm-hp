@@ -109,46 +109,22 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 /* ======================================
-   チャットボット
+   チャットボット（Claude AI）
 ====================================== */
 (function () {
-  const chatbot       = document.getElementById('chatbot');
-  const toggleBtn     = document.getElementById('chatbotToggle');
-  const window_       = document.getElementById('chatbotWindow');
-  const messagesEl    = document.getElementById('chatbotMessages');
-  const input         = document.getElementById('chatbotInput');
-  const sendBtn       = document.getElementById('chatbotSend');
-  const quickReplies  = document.getElementById('quickReplies');
+  const chatbot      = document.getElementById('chatbot');
+  const toggleBtn    = document.getElementById('chatbotToggle');
+  const window_      = document.getElementById('chatbotWindow');
+  const messagesEl   = document.getElementById('chatbotMessages');
+  const input        = document.getElementById('chatbotInput');
+  const sendBtn      = document.getElementById('chatbotSend');
+  const quickReplies = document.getElementById('quickReplies');
 
-  /* FAQデータベース */
-  const FAQ = [
-    {
-      keywords: ['営業時間', '何時', '開店', '閉店', '開いて', '閉まって', '時間'],
-      answer: '営業時間は以下の通りです。\n\n【平日・土日・祝日】9:00〜18:00\n定休日：毎週月曜日・年末年始\n\nお気軽にご来店ください😊'
-    },
-    {
-      keywords: ['定休日', '休み', 'お休み', '休業'],
-      answer: '定休日は毎週月曜日と年末年始（12月31日〜1月3日）です。月曜日が祝日の場合は翌火曜日がお休みとなります。'
-    },
-    {
-      keywords: ['アクセス', '行き方', '場所', '住所', '所在地', 'どこ'],
-      answer: '所在地は〒801-0841 福岡県北九州市門司区黄金町14-26 です。\n\n詳しいアクセスはページ下部の「営業情報・アクセス」セクションをご覧ください。'
-    },
-    {
-      keywords: ['駐車場', '駐車', '車', 'パーキング', '停め'],
-      answer: '無料駐車場を完備しています（50台分）。大型車もご利用可能です。満車の場合は近隣の臨時駐車場をご案内しますのでスタッフにお声がけください🚗'
-    },
-    {
-      keywords: ['予約', '体験', '申し込み', '参加'],
-      answer: '収穫体験などのイベントはお電話にてご予約を承っております。詳しくは「旬の情報・イベント」セクションをご確認ください。'
-    }
-  ];
-
-  const FALLBACK = 'ご質問ありがとうございます。\nこちらのチャットでは対応できない内容です。\n\nお電話またはご来店の際にスタッフへお気軽にお声がけください😊';
+  /* 会話履歴（コンテキスト保持用） */
+  const history = [];
 
   /* --- メッセージ追加 --- */
   const addMessage = (text, role = 'bot') => {
-    /* クイックリプライを非表示 */
     if (quickReplies) quickReplies.style.display = 'none';
 
     const div = document.createElement('div');
@@ -158,35 +134,51 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     messagesEl.scrollTop = messagesEl.scrollHeight;
   };
 
-  /* --- FAQマッチング --- */
-  const getAnswer = (query) => {
-    const q = query.trim().toLowerCase();
-    for (const item of FAQ) {
-      if (item.keywords.some(kw => q.includes(kw))) {
-        return item.answer;
-      }
+  /* --- 入力欄・送信ボタンの有効／無効 --- */
+  const setLoading = (loading) => {
+    input.disabled  = loading;
+    sendBtn.disabled = loading;
+    sendBtn.textContent = loading ? '…' : '送信';
+  };
+
+  /* --- Claude API に問い合わせ --- */
+  const askAI = async (userText) => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: userText, history })
+      });
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+
+      /* 会話履歴に追加（次回リクエストのコンテキストに使用） */
+      history.push({ role: 'user',      content: userText });
+      history.push({ role: 'assistant', content: data.answer });
+
+      addMessage(data.answer, 'bot');
+    } catch (err) {
+      console.error('チャットAPIエラー:', err);
+      addMessage('申し訳ありません、一時的に応答できません。\nお電話またはご来店の際にスタッフへお声がけください😊', 'bot');
+    } finally {
+      setLoading(false);
     }
-    return FALLBACK;
   };
 
   /* --- 送信処理 --- */
   const handleSend = (query) => {
-    const text = (query || input.value).trim();
-    if (!text) return;
+    const text = (query !== undefined ? query : input.value).trim();
+    if (!text || input.disabled) return;
     addMessage(text, 'user');
     input.value = '';
-
-    /* 少し遅延してボット返答（自然な感じに） */
-    setTimeout(() => {
-      addMessage(getAnswer(text), 'bot');
-    }, 400);
+    askAI(text);
   };
 
   /* --- クイックリプライ --- */
   document.querySelectorAll('.chatbot__quick-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      handleSend(btn.dataset.query);
-    });
+    btn.addEventListener('click', () => handleSend(btn.dataset.query));
   });
 
   /* --- 送信ボタン --- */
@@ -201,8 +193,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   toggleBtn.addEventListener('click', () => {
     const isOpen = chatbot.classList.toggle('is-open');
     window_.setAttribute('aria-hidden', !isOpen);
-    if (isOpen) {
-      setTimeout(() => input.focus(), 250);
-    }
+    if (isOpen) setTimeout(() => input.focus(), 250);
   });
 })();
